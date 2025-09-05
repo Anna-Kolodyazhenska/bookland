@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог книг - Bookland</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">📚 Bookland</a>
+            <ul class="menu">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="catalog.html" class="active">Каталог</a></li>
+                <li><a href="index.html#top-books">ТОП книги</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+            </ul>
+            <div class="cart-container">
+                <a href="#" class="cart-link">🛒 Корзина</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="catalog-page">
+
+        <section class="catalog-header">
+            <h1>Ваша книжкова полиця</h1>
+            <p>Знайдіть свою наступну улюблену книгу</p>
+        </section>
+
+        <div class="options-bar">
+            <div class="filters-toggle">
+                <button id="toggleFiltersBtn" class="toggle-btn">
+                    <span class="icon">▼</span> Фільтри
+                </button>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Знайти книгу">
+                <button class="search-btn">Пошук</button>
+            </div>
+            
+            <div class="sort-section">
+                <label for="sort-by">Сортувати за:</label>
+                <select id="sort-by">
+                    <option>Популярністю</option>
+                    <option>Ціною</option>
+                    <option>Новизною</option>
+                </select>
+            </div>
+        </div>
+        
+        <section class="filters-container" id="filtersPanel" style="display: none;">
+            <form class="filters">
+                <div class="filter-group">
+                    <label for="category">Категорія:</label>
+                    <select id="category">
+                        <option>Усі</option>
+                        <option>Художня література</option>
+                        <option>Наукова</option>
+                        <option>Бізнес</option>
+                        <option>Дитячі книги</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="author">Автор:</label>
+                    <input type="text" id="author" placeholder="Введіть автора">
+                </div>
+                <div class="filter-group">
+                    <label for="publisher">Видавництво:</label>
+                    <input type="text" id="publisher" placeholder="Назва видавництва">
+                </div>
+                <div class="filter-group">
+                    <label for="price-range">Ціна:</label>
+                    <select id="price-range">
+                        <option>Будь-яка</option>
+                        <option>До 200 грн</option>
+                        <option>200–500 грн</option>
+                        <option>500+ грн</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="rating">Рейтинг:</label>
+                    <select id="rating">
+                        <option>Будь-який</option>
+                        <option>4+ зірки</option>
+                        <option>3+ зірки</option>
+                    </select>
+                </div>
+            </form>
+            <button class="reset-btn">Скинути фільтри</button>
+        </section>
+
+        <section class="books-grid" id="booksGrid">
+            <div class="book-card">
+                <a href="book.html">
+                    <img src="images/book4.jpg" alt="Пасажир №23">
+                    <div class="book-info">
+                        <h3>Пасажир №23</h3>
+                        <p class="author">Себастьян Фітцек</p>
+                        <p class="price">220</p>
+                    </div>
+                </a>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book5.jpg" alt="Служниця">
+                <div class="book-info">
+                    <h3>Служниця</h3>
+                    <p class="author">Фріда Макфадден</p>
+                    <p class="price">370</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book6.jpg" alt="Тією горою є ви">
+                <div class="book-info">
+                    <h3>Тією горою є ви</h3>
+                    <p class="author">Бріанна Вест</p>
+                    <p class="price">280</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book7.jpg" alt="Веріті">
+                <div class="book-info">
+                    <h3>Веріті</h3>
+                    <p class="author">Коллін Гувер</p>
+                    <p class="price">597</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book8.jpg" alt="Стіни в моїй голові">
+                <div class="book-info">
+                    <h3>Стіни в моїй голові</h3>
+                    <p class="author">Володимир Станчишин</p>
+                    <p class="price">320</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book9.jpg" alt="Танці з кістками">
+                <div class="book-info">
+                    <h3>Танці з кістками</h3>
+                    <p class="author">Андрій Сем’янків</p>
+                    <p class="price">390</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book10.jpg" alt="Іди туди, де страшно">
+                <div class="book-info">
+                    <h3>Іди туди, де страшно</h3>
+                    <p class="author">Джим Лоулесс</p>
+                    <p class="price">420</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book1.jpg" alt="Мудрість психопатів">
+                <div class="book-info">
+                    <h3>Мудрість психопатів</h3>
+                    <p class="author">Кевін Даттон</p>
+                    <p class="price">540</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book3.jpg" alt="Інститут">
+                <div class="book-info">
+                    <h3>Інститут</h3>
+                    <p class="author">Стівен Кінг</p>
+                    <p class="price">420</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book11.jpg" alt="11/22/63">
+                <div class="book-info">
+                    <h3>11/22/63</h3>
+                    <p class="author">Стівен Кінг</p>
+                    <p class="price">540</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book2.jpg" alt="Ніколи не бреши">
+                <div class="book-info">
+                    <h3>Ніколи не бреши</h3>
+                    <p class="author">Фріда Макфадден</p>
+                    <p class="price">330</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book12.jpg" alt="Антикрихкість">
+                <div class="book-info">
+                    <h3>Антикрихкість</h3>
+                    <p class="author">Нассім Ніколас Талеб</p>
+                    <p class="price">430</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book13.jpg" alt="Вибір. Прийняти можливе">
+                <div class="book-info">
+                    <h3>Вибір. Прийняти можливе</h3>
+                    <p class="author">Едіт Єва Еґер</p>
+                    <p class="price">620</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book14.jpg" alt="Перевал у середині шляху">
+                <div class="book-info">
+                    <h3>Перевал у середині шляху</h3>
+                    <p class="author">Джеймс Холліс</p>
+                    <p class="price">413</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book15.jpg" alt="Чарлі і шоколадна фабрика">
+                <div class="book-info">
+                    <h3>Чарлі і шоколадна фабрика</h3>
+                    <p class="author">Роальд Дал</p>
+                    <p class="price">345</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book16.jpg" alt="Таємниця козацької шаблі">
+                <div class="book-info">
+                    <h3>Таємниця козацької шаблі</h3>
+                    <p class="author">Зірка Мензатюк</p>
+                    <p class="price">300</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+
+            <div class="book-card">
+                <img src="images/book17.jpg" alt="Чарлі і великий скляний ліфт">
+                <div class="book-info">
+                    <h3>Чарлі і великий скляний ліфт</h3>
+                    <p class="author">Роальд Дал</p>
+                    <p class="price">350</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book18.jpg" alt="Хороша дівчинка, зіпсована кров">
+                <div class="book-info">
+                    <h3>Хороша дівчинка, зіпсована кров</h3>
+                    <p class="author">Голлі Джексон</p>
+                    <p class="price">490</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book19.jpg" alt="Невгамовні мерці. П'яте розслідування">
+                <div class="book-info">
+                    <h3>Невгамовні мерці. П'яте розслідування</h3>
+                    <p class="author">Саймон Бекетт</p>
+                    <p class="price">330</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book20.jpg" alt="Фантастичний містер Лис">
+                <div class="book-info">
+                    <h3>Фантастичний містер Лис</h3>
+                    <p class="author">Роальд Дал</p>
+                    <p class="price">350</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book21.jpg" alt="The Origin of Language">
+                <div class="book-info">
+                    <h3>The Origin of Language</h3>
+                    <p class="author">Мадлен Бікман, Керолайн Даріан</p>
+                    <p class="price">1895</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book22.jpg" alt="The Imposter Phenomenon">
+                <div class="book-info">
+                    <h3>The Imposter Phenomenon</h3>
+                    <p class="author">Кейт Аткін</p>
+                    <p class="price">1359</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book23.jpg" alt="Ти сильніше, ніж ти думаєш">
+                <div class="book-info">
+                    <h3>Ти сильніше, ніж ти думаєш</h3>
+                    <p class="author">Гершен Кауфман</p>
+                    <p class="price">300</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book24.jpg" alt="Strategic Writing for UX">
+                <div class="book-info">
+                    <h3>Strategic Writing for UX</h3>
+                    <p class="author">Торрі Подмаєрські, Джо Фернісс</p>
+                    <p class="price">3450</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book25.jpg" alt="Твій AI-маркетолог">
+                <div class="book-info">
+                    <h3>Твій AI-маркетолог</h3>
+                    <p class="author">Антон Воронюк, Дженніфер Роббінс</p>
+                    <p class="price">590</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book26.jpg" alt="Lean UX">
+                <div class="book-info">
+                    <h3>Lean UX</h3>
+                    <p class="author">Джош Сейден, Джефф Готельф</p>
+                    <p class="price">545</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book27.jpg" alt="Мовчазна пацієнтка">
+                <div class="book-info">
+                    <h3>Мовчазна пацієнтка</h3>
+                    <p class="author">Алекс Майклідіс, Себастьян Фітцек</p>
+                    <p class="price">420</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book28.jpg" alt="Переслідування Аделіни">
+                <div class="book-info">
+                    <h3>Переслідування Аделіни</h3>
+                    <p class="author">Г. Д. Карлтон</p>
+                    <p class="price">450</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book29.jpg" alt="Місто дівчат">
+                <div class="book-info">
+                    <h3>Місто дівчат</h3>
+                    <p class="author">Елізабет Ґілберт</p>
+                    <p class="price">389</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book30.jpg" alt="Вівці цілі">
+                <div class="book-info">
+                    <h3>Вівці цілі</h3>
+                    <p class="author">Євгенія Кузнєцова</p>
+                    <p class="price">350</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book31.jpg" alt="Насіння кмину">
+                <div class="book-info">
+                    <h3>Насіння кмину</h3>
+                    <p class="author">Христина Лукащук</p>
+                    <p class="price">330</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+            <div class="book-card">
+                <img src="images/book32.jpg" alt="Терапія">
+                <div class="book-info">
+                    <h3>Терапія</h3>
+                    <p class="author">Себастьян Фітцек</p>
+                    <p class="price">390</p>
+                </div>
+                <a href="#" class="btn">В корзину</a>
+            </div>
+        </section>
+
+        <div class="pagination" id="pagination">
+        </div>
+
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-header">
+                <h2>🛒 Корзина</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart-message">Ваша корзина порожня.</p>
+            </div>
+            <div class="cart-footer">
+                <p>Всього: <span id="cartTotal">0</span> грн</p>
+                <button class="checkout-btn">Оформити замовлення</button>
+            </div>
+        </div>
+        </main>
+
+    <footer id="contacts">
+        <p>📚 Bookland © 2025 | Контакти: info@bookland.ua | Телефон: +380 99 123 45 67</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const booksGrid = document.getElementById('booksGrid');
+            const paginationContainer = document.getElementById('pagination');
+            const cartLink = document.querySelector('.cart-link');
+            const cartModal = document.getElementById('cartModal');
+            const closeCartBtn = document.querySelector('.cart-modal .close-btn');
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalSpan = document.getElementById('cartTotal');
+            const emptyCartMessage = document.querySelector('.empty-cart-message');
+            const booksPerPage = 16;
+            const allBooks = Array.from(booksGrid.children);
+            const totalBooks = allBooks.length;
+            const totalPages = Math.ceil(totalBooks / booksPerPage);
+            let currentPage = 1;
+
+            // Функція, яка показує книги для певної сторінки
+            function displayBooks(page) {
+                allBooks.forEach(book => book.style.display = 'none');
+                const start = (page - 1) * booksPerPage;
+                const end = start + booksPerPage;
+                const booksToShow = allBooks.slice(start, end);
+                booksToShow.forEach(book => book.style.display = 'block');
+            }
+
+            // Функція для створення кнопок пагінації
+            function setupPagination() {
+                paginationContainer.innerHTML = '';
+                if (currentPage > 1) {
+                    const prevButton = document.createElement('a');
+                    prevButton.href = '#';
+                    prevButton.innerHTML = '&laquo; Попередня';
+                    prevButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        currentPage--;
+                        displayBooks(currentPage);
+                        setupPagination();
+                    });
+                    paginationContainer.appendChild(prevButton);
+                }
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageButton = document.createElement('a');
+                    pageButton.href = '#';
+                    pageButton.textContent = i;
+                    if (i === currentPage) {
+                        pageButton.classList.add('active');
+                    }
+                    pageButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        currentPage = i;
+                        displayBooks(currentPage);
+                        setupPagination();
+                    });
+                    paginationContainer.appendChild(pageButton);
+                }
+                if (currentPage < totalPages) {
+                    const nextButton = document.createElement('a');
+                    nextButton.href = '#';
+                    nextButton.innerHTML = 'Наступна &raquo;';
+                    nextButton.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        currentPage++;
+                        displayBooks(currentPage);
+                        setupPagination();
+                    });
+                    paginationContainer.appendChild(nextButton);
+                }
+            }
+            
+            // Ініціалізуємо сторінку при завантаженні
+            displayBooks(currentPage);
+            setupPagination();
+
+            // Логіка кошика
+            let cart = [];
+
+            // Функція, що оновлює відображення кошика
+            function updateCart() {
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+                if (cart.length === 0) {
+                    emptyCartMessage.style.display = 'block';
+                } else {
+                    emptyCartMessage.style.display = 'none';
+                    cart.forEach(item => {
+                        const cartItemDiv = document.createElement('div');
+                        cartItemDiv.classList.add('cart-item');
+                        cartItemDiv.innerHTML = `
+                            <img src="${item.imageSrc}" alt="${item.title}">
+                            <div class="cart-item-details">
+                                <h4>${item.title}</h4>
+                                <p>${item.price} грн</p>
+                            </div>
+                            <button class="remove-btn" data-title="${item.title}">&times;</button>
+                        `;
+                        cartItemsContainer.appendChild(cartItemDiv);
+                        total += item.price;
+                    });
+                }
+                cartTotalSpan.textContent = total;
+            }
+
+            // Обробник кліків на кнопки "В корзину"
+            booksGrid.addEventListener('click', function(e) {
+                if (e.target.classList.contains('btn')) {
+                    e.preventDefault();
+                    const bookCard = e.target.closest('.book-card');
+                    const book = {
+                        title: bookCard.querySelector('h3').textContent,
+                        price: parseInt(bookCard.querySelector('.price').textContent),
+                        imageSrc: bookCard.querySelector('img').src
+                    };
+                    cart.push(book);
+                    updateCart();
+                }
+            });
+
+            // Обробник кліків на кнопку видалення
+            cartItemsContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-btn')) {
+                    const titleToRemove = e.target.getAttribute('data-title');
+                    cart = cart.filter(item => item.title !== titleToRemove);
+                    updateCart();
+                }
+            });
+
+            // Відкриття/закриття кошика
+            cartLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartModal.classList.add('open');
+            });
+
+            closeCartBtn.addEventListener('click', function() {
+                cartModal.classList.remove('open');
+            });
+
+            const toggleFiltersBtn = document.getElementById('toggleFiltersBtn');
+            const filtersPanel = document.getElementById('filtersPanel');
+
+            toggleFiltersBtn.addEventListener('click', function() {
+                if (filtersPanel.style.display === 'none' || filtersPanel.style.display === '') {
+                    filtersPanel.style.display = 'block';
+                    this.innerHTML = '<span class="icon">▲</span> Сховати фільтри';
+                } else {
+                    filtersPanel.style.display = 'none';
+                    this.innerHTML = '<span class="icon">▼</span> Фільтри';
+                }
+            });
+        });
+    </script>
+    </body>
+</html>

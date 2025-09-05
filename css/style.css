@@ -1,0 +1,920 @@
+/*Глобальні стилі та кольорова палітра*/
+:root {
+  --primary-color: #5d5d81;
+  --secondary-color: #8b6b6b;
+  --text-dark: #333333;
+  --text-light: #f8f5f0;
+  --bg-light: #f8f5f0;
+  --card-bg: #ffffff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+/*Загальні стилі компонентів*/
+.btn {
+  display: inline-block;
+  background: var(--secondary-color);
+  color: var(--text-light);
+  padding: 14px 30px;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  border: 2px solid transparent;
+}
+
+.btn:hover {
+  background: var(--primary-color);
+  border-color: var(--text-light);
+  transform: translateY(-3px);
+}
+
+footer {
+  background: var(--primary-color);
+  color: var(--text-light);
+  text-align: center;
+  padding: 25px;
+  font-size: 1rem;
+  margin-top: 50px;
+}
+
+/*Стилі для Головної сторінки*/
+.banner {
+  background: url("../images/banner.jpg") center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--text-light);
+  position: relative;
+}
+
+.banner .overlay {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 50px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.banner h1 {
+  font-size: 4.5rem;
+  margin: 0 0 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.banner p {
+  font-size: 1.6rem;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.quote {
+  text-align: center;
+  font-size: 1.4rem;
+  margin: 60px auto;
+  font-style: italic;
+  max-width: 700px;
+  color: var(--primary-color);
+  border-left: 5px solid var(--secondary-color);
+  padding-left: 20px;
+}
+
+.top-books {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.top-books h2 {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: var(--primary-color);
+}
+
+.books-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/*Картки на головній сторінці*/
+.book-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px var(--shadow-color);
+  width: 220px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.book-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.book-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  font-family: 'Playfair Display', serif;
+  color: var(--text-dark);
+}
+
+.book-card .price {
+  color: #e67e22;
+  font-weight: bold;
+}
+
+/*Стилі для Каталогу*/
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: var(--card-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.navbar .menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 30px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navbar .menu a,
+.navbar .cart-link {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar .menu a::after,
+.navbar .cart-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--secondary-color);
+  transition: width 0.3s ease;
+}
+
+.navbar .menu a:hover,
+.navbar .menu a.active,
+.navbar .cart-link:hover {
+  color: var(--secondary-color);
+}
+
+.navbar .menu a:hover::after,
+.navbar .menu a.active::after,
+.navbar .cart-link:hover::after {
+  width: 100%;
+}
+
+.cart-container {
+  margin-left: auto;
+}
+
+.catalog-page {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.catalog-header {
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.catalog-header h1 {
+  font-size: 3.5rem;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.catalog-header p {
+  font-style: italic;
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+}
+
+.options-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 25px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin: 0 20px 40px;
+}
+
+.filters-toggle .toggle-btn {
+  padding: 12px 20px;
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filters-toggle .toggle-btn:hover {
+  background: var(--primary-color);
+  color: var(--text-light);
+}
+
+.filters-toggle .icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.search-bar {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  background: var(--bg-light);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.search-bar input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  padding: 12px 15px;
+  background: transparent;
+}
+
+.search-bar input::placeholder {
+  color: #999;
+}
+
+.search-bar .search-btn {
+  padding: 12px 25px;
+  background: var(--primary-color);
+  color: var(--text-light);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  white-space: nowrap;
+}
+
+.search-bar .search-btn:hover {
+  background: var(--secondary-color);
+}
+
+.sort-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sort-section label {
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+.sort-section select {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fdfcfa;
+  font-size: 1rem;
+}
+
+.filters-container {
+  padding: 25px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin: 0 20px 40px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.filters label {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+.filters select,
+.filters input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: #fdfcfa;
+  width: 100%;
+}
+
+.reset-btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: 2px solid var(--secondary-color);
+  background: transparent;
+  color: var(--secondary-color);
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  background: var(--secondary-color);
+  color: var(--text-light);
+}
+
+/*Сітка книг у каталозі*/
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  padding: 0 20px;
+  margin: 40px auto;
+  align-items: stretch;
+}
+
+.books-grid .book-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px var(--shadow-color);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.books-grid .book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.books-grid img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.books-grid .book-card a {
+  text-decoration: none;
+}
+
+.books-grid .btn {
+  display: block;
+  width: 100%;
+  background: var(--secondary-color);
+  color: var(--text-light);
+  padding: 12px 0;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.books-grid .btn:hover {
+  background: var(--primary-color);
+  transform: scale(1.02);
+}
+
+/*Пагінація*/
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 50px 0 80px;
+}
+
+.pagination a {
+  padding: 12px 18px;
+  background: var(--card-bg);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+  min-width: 45px;
+  text-align: center;
+}
+
+.pagination a:hover {
+  background: var(--secondary-color);
+  color: var(--text-light);
+}
+
+.pagination .active {
+  background: var(--primary-color);
+  color: var(--text-light);
+  font-weight: 600;
+  border-color: var(--primary-color);
+}
+
+/*Модальне вікно кошика*/
+.cart-modal {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100%;
+  background: var(--card-bg);
+  box-shadow: -5px 0 15px var(--shadow-color);
+  transition: right 0.4s ease-in-out;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-modal.open {
+  right: 0;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-header h2 {
+  margin: 0;
+}
+
+.cart-header .close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--text-dark);
+}
+
+.cart-items {
+  padding: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-item img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.cart-item-details {
+  flex-grow: 1;
+}
+
+.cart-item-details h4 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+}
+
+.cart-item-details p {
+  margin: 0;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.remove-btn:hover {
+  color: #a94442;
+}
+
+.cart-footer {
+  padding: 20px;
+  border-top: 1px solid #eee;
+  text-align: right;
+}
+
+.cart-footer p {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.checkout-btn {
+  padding: 12px 25px;
+  background: var(--primary-color);
+  color: var(--text-light);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.checkout-btn:hover {
+  background: var(--secondary-color);
+}
+
+.empty-cart-message {
+  text-align: center;
+  color: #999;
+  padding: 40px 0;
+}
+
+/*Стилі для Сторінки деталей книги*/
+.book-details-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.book-main-info-section {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 50px;
+}
+
+.book-info-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.book-cover-container {
+  flex-shrink: 0;
+  width: 320px;
+}
+
+.book-cover-container img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.book-details-content {
+  flex-grow: 1;
+  max-width: 750px;
+}
+
+.book-details-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+}
+
+.author-details,
+.publisher-details,
+.year-details {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.book-price-details {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 15px 0;
+}
+
+.book-details-content .add-to-cart-btn {
+  display: inline-block;
+  width: auto;
+  padding: 12px 25px;
+  background: var(--secondary-color);
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.3s ease;
+  margin-top: 15px;
+}
+
+.book-details-content .add-to-cart-btn:hover {
+  background: var(--primary-color);
+  transform: scale(1.02);
+}
+
+.book-details-content h3 {
+  font-size: 1.6rem;
+  margin-top: 25px;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.book-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #444;
+  text-align: justify;
+}
+
+/*Рекомендовані книги*/
+.recommended-books-section {
+  text-align: center;
+}
+
+.recommended-books-section h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.recommended-books-section .books-grid {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.book-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.recommended-books-section .book-card {
+  background: #fff;
+  padding: 15px;
+  border: 1px solid #eee;
+  width: 200px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.recommended-books-section .book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.recommended-books-section .book-card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.book-info {
+  margin-top: 12px;
+}
+
+.book-info h3 {
+  font-size: 1.2rem;
+  margin: 5px 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.book-info .author {
+  font-size: 1rem;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.book-info .price {
+  font-weight: bold;
+  color: #e67e22;
+}
+
+@media (max-width: 480px) {
+  /*Загальні стилі для мобільної версії*/
+  body {
+    padding-right: 0 !important;
+    overflow-x: hidden;
+  }
+
+  /*Зменшуємо висоту банера*/
+  .banner {
+    height: 50vh;
+  }
+
+  .banner h1 {
+    font-size: 2.5rem;
+  }
+
+  .banner p {
+    font-size: 1rem;
+  }
+
+  .banner .overlay {
+    padding: 30px;
+  }
+
+  .options-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    margin: 0 10px 30px;
+  }
+  
+  .search-bar {
+    order: -1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-light);
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    overflow: hidden;
+  }
+
+  .search-bar input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    padding: 12px 15px;
+    background: transparent;
+  }
+
+  .search-bar .search-btn {
+    flex-shrink: 0;
+    padding: 12px 25px;
+    background: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .filters-sort-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .filters-toggle {
+    flex-grow: 1;
+  }
+
+  .sort-section {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /*Сітка книг у каталозі та на головній сторінці*/
+  .books-grid,
+  .books-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 10px;
+  }
+
+  .books-grid .book-card,
+  .books-row .book-card {
+    width: auto;
+    padding: 10px;
+  }
+
+  .books-grid .book-card img,
+  .books-row .book-card img {
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 5px;
+  }
+
+  .books-grid .book-card h3,
+  .books-row .book-card h3 {
+    font-size: 0.9rem;
+    margin: 0 0 5px;
+  }
+
+  .books-grid .book-card .price,
+  .books-row .book-card .price {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+
+  .books-grid .btn {
+    padding: 8px 0;
+    font-size: 0.9rem;
+  }
+
+  /*Сторінка деталей книги*/
+  .recommended-books-section .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .recommended-books-section .book-card {
+    width: auto;
+  }
+
+  .book-details-content .add-to-cart-btn {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+  }
+
+  .book-info-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /*Навігація та кошик*/
+  .navbar {
+    padding: 15px 10px;
+    justify-content: space-between;
+  }
+
+  .navbar .menu {
+    display: none;
+  }
+
+  .cart-modal {
+    width: 85%;
+    max-width: 350px;
+  }
+
+  .book-cover-container {
+    width: 90%;
+  }
+
+  .book-details-content h1 {
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пасажир №23 - Bookland</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">📚 Bookland</a>
+            <ul class="menu">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+                <li><a href="#top">ТОП книги</a></li>
+                <li><a href="#contacts">Контакти</a></li>
+            </ul>
+            <div class="cart-container">
+                <a href="#" class="cart-link">🛒 Корзина</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="book-details-page">
+        <section class="book-main-info-section">
+            <div class="book-info-container">
+                
+                <div class="book-cover-container">
+                    <img src="images/book4.jpg" alt="Обкладинка книги: Пасажир №23" id="main-book-image">
+                </div>
+                
+                <div class="book-details-content">
+                    <h1 id="main-book-title">Пасажир №23</h1>
+                    <p class="author-details">Автор: <span>Себастьян Фітцек</span></p>
+                    <p class="publisher-details">Видавництво: <span>Vivat</span></p>
+                    <p class="year-details">Рік видання: <span>2023</span></p>
+                    
+                    <p class="book-price-details">Ціна: <span id="main-book-price">220</span> грн</p>
+                    <a href="#" class="btn add-to-cart-btn">В корзину</a>
+
+                    <h3>Опис книги</h3>
+                    <p class="book-description">
+                        Дія психологічного детективу «Пасажир №23» відбувається у відкритому морі — місці, що ніби створене для досконалого злочину. 
+                        Дружина та син детектива Мартіна Шварца вирушили в круїз на лайнері й зникли. 
+                        П’ять років по тому невідома жінка повідомляє, що знає дещо про його сина, який, можливо, залишився живий. 
+                        Мартін вирушає в подорож як агент під прикриттям і дізнається, що на круїзних лайнерах щороку зникають двадцять три людини…
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="recommended-books-section">
+            <h2>Вам також може сподобатись</h2>
+            <div class="books-grid recommended-books">
+                
+                <div class="book-card" id="book-1">
+                    <a href="book-sluzhnytsia.html" class="book-card-link">
+                        <img src="images/book5.jpg" alt="Служниця">
+                    </a>
+                    <div class="book-info">
+                        <h3>Служниця</h3>
+                        <p class="author">Фріда Макфадден</p>
+                        <p class="price">370</p>
+                    </div>
+                    <a href="#" class="btn">В корзину</a>
+                </div>
+                
+                <div class="book-card" id="book-2">
+                    <a href="book-verity.html" class="book-card-link">
+                        <img src="images/book7.jpg" alt="Веріті">
+                    </a>
+                    <div class="book-info">
+                        <h3>Веріті</h3>
+                        <p class="author">Коллін Гувер</p>
+                        <p class="price">597</p>
+                    </div>
+                    <a href="#" class="btn">В корзину</a>
+                </div>
+                
+                <div class="book-card" id="book-3">
+                    <a href="book-idi-tudy.html" class="book-card-link">
+                        <img src="images/book10.jpg" alt="Іди туди, де страшно">
+                    </a>
+                    <div class="book-info">
+                        <h3>Іди туди, де страшно</h3>
+                        <p class="author">Джим Лоулесс</p>
+                        <p class="price">420</p>
+                    </div>
+                    <a href="#" class="btn">В корзину</a>
+                </div>
+                
+            </div>
+        </section>
+
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-header">
+                <h2>🛒 Корзина</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart-message">Ваша корзина порожня.</p>
+            </div>
+            <div class="cart-footer">
+                <p>Всього: <span id="cartTotal">0</span> грн</p>
+                <button class="checkout-btn">Оформити замовлення</button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contacts">
+        <p>📚 Bookland © 2025 | Контакти: info@bookland.ua | Телефон: +380 99 123 45 67</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartLink = document.querySelector('.cart-link');
+            const cartModal = document.getElementById('cartModal');
+            const closeCartBtn = document.querySelector('.cart-modal .close-btn');
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalSpan = document.getElementById('cartTotal');
+            const emptyCartMessage = document.querySelector('.empty-cart-message');
+
+            let cart = [];
+
+            function updateCart() {
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+                if (cart.length === 0) {
+                    emptyCartMessage.style.display = 'block';
+                } else {
+                    emptyCartMessage.style.display = 'none';
+                    cart.forEach(item => {
+                        const cartItemDiv = document.createElement('div');
+                        cartItemDiv.classList.add('cart-item');
+                        cartItemDiv.innerHTML = `
+                            <img src="${item.imageSrc}" alt="${item.title}">
+                            <div class="cart-item-details">
+                                <h4>${item.title}</h4>
+                                <p>${item.price} грн</p>
+                            </div>
+                            <button class="remove-btn" data-title="${item.title}">&times;</button>
+                        `;
+                        cartItemsContainer.appendChild(cartItemDiv);
+                        total += item.price;
+                    });
+                }
+                cartTotalSpan.textContent = total;
+            }
+
+            // Обробник для кнопки "В корзину" на сторінці книги
+            const mainBookBtn = document.querySelector('.add-to-cart-btn');
+            if (mainBookBtn) {
+                mainBookBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const book = {
+                        title: document.getElementById('main-book-title').textContent,
+                        price: parseInt(document.getElementById('main-book-price').textContent),
+                        imageSrc: document.getElementById('main-book-image').src
+                    };
+                    cart.push(book);
+                    updateCart();
+                });
+            }
+
+            // Обробник для кнопок "В корзину" в рекомендованих книгах
+            const recommendedBooksGrid = document.querySelector('.recommended-books');
+            if (recommendedBooksGrid) {
+                recommendedBooksGrid.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('btn')) {
+                        e.preventDefault();
+                        const bookCard = e.target.closest('.book-card');
+                        const book = {
+                            title: bookCard.querySelector('h3').textContent,
+                            price: parseInt(bookCard.querySelector('.price').textContent),
+                            imageSrc: bookCard.querySelector('img').src
+                        };
+                        cart.push(book);
+                        updateCart();
+                    }
+                });
+            }
+
+            // Обробник для кнопки видалення з кошика
+            cartItemsContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-btn')) {
+                    const titleToRemove = e.target.getAttribute('data-title');
+                    cart = cart.filter(item => item.title !== titleToRemove);
+                    updateCart();
+                }
+            });
+
+            // Відкриття/закриття кошика
+            cartLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartModal.classList.add('open');
+            });
+
+            closeCartBtn.addEventListener('click', function() {
+                cartModal.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
